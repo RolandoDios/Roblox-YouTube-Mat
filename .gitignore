@@ -16,3 +16,6 @@ CLAUDE.md
 
 # Carpeta creada por error
 {core,modules,ui}/
+
+# Caché de HyperFrames (docs/animacion)
+.hyperframes/

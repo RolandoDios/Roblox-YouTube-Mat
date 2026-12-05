@@ -2,6 +2,8 @@ Este es el primer repositorio que publico, uno de mis primeros proyectos termina
 Agradezco todos sus comentarios
 # Roblox Mat 🎮📚
 
+<p align="center"><img src="docs/demo.gif" width="800" alt="Animación: un ejercicio de sumas con fresas, al acertar aparecen estrellas y confeti; al equivocarse aparece «¡Probemos otro parecido!» y se responde con un teclado de números"></p>
+
 Ejercicios de matemáticas de **1.º y 2.º de primaria** antes de jugar Roblox y, de vez en cuando,
 mientras se juega. También incluye **YouTube Guard**, una extensión de Google Chrome que pide
 ejercicios antes de ver videos de YouTube.
