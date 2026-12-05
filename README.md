@@ -1,4 +1,6 @@
-# Roblox Guard 🎮📚
+Este es el primer repositorio que publico, uno de mis primeros proyectos terminados con claude.
+Agradezco todos sus comentarios
+# Roblox Mat 🎮📚
 
 Ejercicios de matemáticas de **1.º y 2.º de primaria** antes de jugar Roblox y, de vez en cuando,
 mientras se juega. También incluye **YouTube Guard**, una extensión de Google Chrome que pide
@@ -6,6 +8,7 @@ ejercicios antes de ver videos de YouTube.
 
 La idea **no es quitarles la computadora a los niños ni castigarlos**, sino usarla como una herramienta:
 el rato que igual van a pasar frente a la pantalla también les sirve para practicar.
+<img width="3840" height="2022" alt="image" src="https://github.com/user-attachments/assets/4a9d5ed4-8070-4953-b798-45e78eb46f8b" />
 
 - Ejercicios con dibujos, emojis y números grandes: sumas y restas, contar, grupos iguales, medir con
   regla, contar lados, área con cuadritos, mayor/menor/igual, leer números e incógnitas.
