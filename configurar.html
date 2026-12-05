@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Configuración de Roblox Guard</title>
+<!-- La abre configurar.py (pywebview). Guarda en config.json con pywebview.api.save().
+     La vista previa es previsualizar.html dentro de un iframe; la lista de módulos está en ui/modulos.js. -->
+<style>
+  *{box-sizing:border-box}
+  :root{--violeta:#5b3cc4;--lila:#f3f0ff;--borde:#d9d0ff;--amarillo:#ffd23f;--texto:#2b2540;--suave:#6b6585}
+  html,body{height:100%}
+  body{margin:0;font-family:"Segoe UI","Segoe UI Emoji",sans-serif;color:var(--texto);font-size:17px;
+       background:linear-gradient(135deg,#ffeaf3,#e8efff,#e8fff2);display:flex;flex-direction:column}
+  button{font:inherit;cursor:pointer}
+
+  header{background:#fff;box-shadow:0 2px 10px #0001;padding:12px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  header h1{font-size:22px;margin:0;color:var(--violeta)}
+  nav{display:flex;gap:6px}
+  .tab{padding:9px 18px;border:2px solid var(--borde);border-radius:12px;background:#fff;font-size:16px}
+  .tab.on{background:var(--violeta);border-color:var(--violeta);color:#fff}
+  #status{margin-left:auto;color:var(--suave);font-size:15px}
+  #status.warn{color:#b35c00}
+  #status.ok{color:#2f9e44}
+  #status.err{color:#e03131}
+  #save{padding:10px 22px;border:none;border-radius:12px;background:var(--amarillo);box-shadow:0 4px 0 #d9a800;font-weight:600}
+  #save:disabled{background:#eee;box-shadow:0 4px 0 #ccc;color:#999;cursor:default}
+
+  main{flex:1;min-height:0;overflow:auto;padding:24px}
+  .page{display:none;max-width:980px;margin:0 auto}
+  .page.on{display:block}
+  .card{background:#fff;border-radius:18px;padding:20px 24px;margin-bottom:18px;box-shadow:0 4px 0 var(--borde)}
+  .card h2{font-size:20px;margin:0 0 12px}
+  .line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0;line-height:1.6}
+  .hint{color:var(--suave);font-size:15px}
+  .note{background:var(--lila);border-radius:12px;padding:10px 14px;font-size:15px;color:#4a3f75;margin-top:10px}
+
+  .num{display:inline-flex;align-items:center;border:2px solid var(--borde);border-radius:12px;overflow:hidden;background:#fff}
+  .num button{border:none;background:var(--lila);width:34px;height:36px;font-size:20px;color:var(--violeta)}
+  .num input{width:64px;height:36px;border:none;text-align:center;font:inherit;font-size:18px;font-weight:600}
+  .num input::-webkit-inner-spin-button{display:none}
+  label.check{display:flex;align-items:center;gap:10px;cursor:pointer}
+  label.check input{width:22px;height:22px;accent-color:var(--violeta)}
+
+  /* Ejercicios: lista a la izquierda, vista previa a la derecha */
+  #page-ej.on{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:20px;max-width:none;height:100%}
+  #lista{overflow:auto;padding-right:6px}
+  #lista h3{font-size:16px;color:var(--violeta);margin:16px 4px 8px}
+  #lista h3:first-child{margin-top:0}
+  .mod{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid transparent;border-radius:14px;
+       padding:10px 12px;margin-bottom:8px;cursor:pointer;box-shadow:0 2px 0 var(--borde)}
+  .mod.sel{border-color:var(--violeta)}
+  .mod.off{opacity:.6}
+  .mod input{width:22px;height:22px;margin-top:2px;accent-color:var(--violeta);flex:none}
+  .mod b{display:block}
+  .mod small{color:var(--suave);font-size:13px;display:block;margin-top:2px}
+  #preview{display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 4px 0 var(--borde);overflow:hidden;min-height:480px}
+  #preview .head{padding:14px 18px;border-bottom:2px solid var(--lila)}
+  #preview .head b{font-size:19px}
+  #preview iframe{flex:1;border:none;width:100%}
+
+  /* Candado para adultos */
+  #gate{position:fixed;inset:0;background:linear-gradient(135deg,#ffd6e8,#d6e4ff,#d6ffe8);display:flex;align-items:center;justify-content:center;z-index:9}
+  #gate .card{text-align:center;width:420px;padding:32px}
+  #gate .q{font-size:40px;font-weight:700;margin:12px 0;color:var(--violeta)}
+  #gate input{font:inherit;font-size:30px;width:160px;text-align:center;border:2px solid var(--borde);border-radius:12px;padding:6px}
+  #gate button{display:block;margin:16px auto 0;padding:10px 30px;border:none;border-radius:12px;background:var(--amarillo);box-shadow:0 4px 0 #d9a800;font-size:18px}
+  #gmsg{color:#e03131;min-height:24px;margin-top:10px}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+</style>
+</head>
+<body>
+  <div id="gate"><div class="card">
+    <div style="font-size:48px">🔒</div>
+    <div><b>Solo adultos</b></div>
+    <div class="hint">Responde para entrar a la configuración</div>
+    <div class="q" id="gq">…</div>
+    <input id="ga" type="number" autofocus>
+    <button id="gok">Entrar</button>
+    <div id="gmsg"></div>
+  </div></div>
+
+  <header>
+    <h1>⚙️ Roblox Guard</h1>
+    <nav>
+      <button class="tab on" data-page="tiempos">⏱️ Tiempos</button>
+      <button class="tab" data-page="ej">🧮 Ejercicios</button>
+      <button class="tab" data-page="pc">💻 Computadora</button>
+    </nav>
+    <span id="status"></span>
+    <button id="save" disabled>💾 Guardar cambios</button>
+  </header>
+
+  <main>
+    <!-- ================= Tiempos ================= -->
+    <section class="page on" id="page-tiempos">
+      <div class="card">
+        <h2>🎮 Al abrir Roblox</h2>
+        <div class="line">Antes de jugar resuelve <span class="num" data-key="initial_exercises"></span> ejercicios.</div>
+        <label class="check line"><input type="checkbox" id="initial_has_timeout">
+          Con tiempo límite (si no termina a tiempo, Roblox se cierra)</label>
+        <div class="hint">Recomendado: sin tiempo límite, para que pueda pensar con calma.</div>
+      </div>
+
+      <div class="card">
+        <h2>⏰ Mientras juega</h2>
+        <div class="line">Cada <span class="num" data-key="interval_minutes"></span> minutos de juego, resuelve
+          <span class="num" data-key="periodic_exercises"></span> ejercicios.</div>
+        <div class="line">Tiene <span class="num" data-key="block_timeout_seconds" data-step="10"></span> <span>segundos para terminarlos<span class="hint" id="timeout_hint"></span>.</span></div>
+        <div class="note">Si no los termina a tiempo, Roblox se cierra. Puede volver a abrirlo, pero empieza otra vez con los ejercicios del inicio.</div>
+      </div>
+
+      <div class="card">
+        <h2>💪 Cuando se equivoca</h2>
+        <label class="check line"><input type="checkbox" id="keypad_after_wrong">
+          Después de un error, el siguiente ejercicio es del mismo tipo y la respuesta se escribe con el teclado de números</label>
+        <div class="hint">Pasa una sola vez: si también se equivoca en ese, sigue con otro tipo. «Mayor / menor / igual», «Par o impar» y las
+          fracciones (3/4) no se pueden escribir con números: se repiten con botones.</div>
+        <div class="line">Si se equivoca <span class="num" data-key="extra_after_wrong"></span> veces seguidas, se agrega un ejercicio más.</div>
+        <div class="line">Por cada ejercicio agregado tiene <span class="num" data-key="extra_seconds_per_added" data-step="10"></span> segundos más.</div>
+        <div class="hint">Con 0 nunca se agregan ejercicios. Equivocarse no tiene castigo: la pantalla tiembla y pasa al siguiente ejercicio.</div>
+      </div>
+
+      <div class="card">
+        <h2>📈 Dificultad</h2>
+        <div class="line">Los primeros <span class="num" data-key="step1"></span> aciertos del día son de nivel 1 (fácil).</div>
+        <div class="line">Los siguientes <span class="num" data-key="step2"></span> aciertos son de nivel 2.</div>
+        <div class="line">Después, todos son de nivel 3.</div>
+        <div class="note" id="hoy"></div>
+      </div>
+    </section>
+
+    <!-- ================= Ejercicios ================= -->
+    <section class="page" id="page-ej">
+      <div id="lista"></div>
+      <div id="preview">
+        <div class="head"><b id="pv-title"></b>
+          <div class="hint">Así lo verá en la pantalla. Puedes elegir el nivel y tocar las respuestas para probar.</div></div>
+        <iframe id="pv" title="Vista previa"></iframe>
+      </div>
+    </section>
+
+    <!-- ================= Computadora ================= -->
+    <section class="page" id="page-pc">
+      <div class="card">
+        <h2>🚀 Al encender la computadora</h2>
+        <label class="check line"><input type="checkbox" id="autostart">
+          Abrir Roblox Guard automáticamente (recomendado)</label>
+        <div class="hint">Así los ejercicios aparecen aunque abran Roblox sin usar el acceso directo «Roblox Guard». Este cambio se aplica al momento.</div>
+      </div>
+      <div class="card">
+        <h2>🎮 Roblox</h2>
+        <div class="line" id="roblox"></div>
+      </div>
+      <div class="card">
+        <h2>🔒 Salir de los ejercicios (solo adultos)</h2>
+        <div>En la pantalla de ejercicios hay un candado 🔒 pequeño en la esquina de abajo a la derecha.
+          Tócalo y responde la multiplicación para <b>omitir</b> los ejercicios o <b>cerrar</b> Roblox Guard.</div>
+      </div>
+      <div class="card">
+        <h2>📺 YouTube (opcional)</h2>
+        <div>También hay una extensión para Google Chrome que pide ejercicios antes de ver videos de YouTube. Para instalarla:</div>
+        <ol>
+          <li>En Chrome, escribe <b>chrome://extensions</b> en la barra de direcciones.</li>
+          <li>Activa el <b>Modo de desarrollador</b> (arriba a la derecha).</li>
+          <li>Toca <b>Cargar descomprimida</b> y elige la carpeta <b>extension_youtube</b>.</li>
+        </ol>
+        <button class="tab" id="extfolder">📁 Abrir la carpeta de la extensión</button>
+      </div>
+    </section>
+  </main>
+
+<script src="ui/modulos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const api = () => window.pywebview.api;
+let data = null, selected = null, dirty = false;
+
+// ---------- candado ----------
+async function ready(){
+  if (!(window.pywebview && pywebview.api))
+    await new Promise(r => window.addEventListener("pywebviewready", r, {once: true}));
+}
+async function newChallenge(){ $("gq").textContent = await api().challenge(); $("ga").value = ""; $("ga").focus(); }
+async function tryUnlock(){
+  if (await api().unlock($("ga").value)) {
+    $("gate").remove();
+    try { await loadAll(); } catch (e) { status("⚠️ No se pudo leer la configuración: " + e.message, "err"); }
+    return;
+  }
+  $("gmsg").textContent = "Incorrecto, prueba con esta otra.";
+  const c = $("gate").querySelector(".card"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+  await newChallenge();
+}
+$("gok").onclick = tryUnlock;
+$("ga").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
+
+// ---------- pestañas ----------
+document.querySelectorAll("nav .tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll("nav .tab").forEach(x => x.classList.toggle("on", x === t));
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "page-" + t.dataset.page));
+});
+
+// ---------- campos numéricos con − y + ----------
+const LIMITES = {
+  initial_exercises: [1, 50], periodic_exercises: [1, 20], interval_minutes: [1, 240],
+  block_timeout_seconds: [30, 1800], extra_after_wrong: [0, 10], extra_seconds_per_added: [0, 300],
+  step1: [0, 200], step2: [0, 200],
+};
+function buildNumbers(){
+  document.querySelectorAll(".num").forEach(box => {
+    const [lo, hi] = LIMITES[box.dataset.key], step = +(box.dataset.step || 1);
+    box.innerHTML = `<button type="button">−</button><input type="number" min="${lo}" max="${hi}" step="${step}"><button type="button">+</button>`;
+    const [minus, input, plus] = box.children;
+    input.id = box.dataset.key;
+    const set = v => { input.value = Math.min(hi, Math.max(lo, v)); changed(); };
+    minus.onclick = () => set((+input.value || 0) - step);
+    plus.onclick = () => set((+input.value || 0) + step);
+    input.addEventListener("input", changed);
+    input.addEventListener("change", () => set(Math.round(+input.value || lo)));
+  });
+}
+
+function changed(){
+  dirty = true;
+  $("save").disabled = false;
+  status("Hay cambios sin guardar", "warn");
+  const s = +$("block_timeout_seconds").value;
+  $("timeout_hint").textContent = s >= 60 ? ` (${minutos(s)})` : "";
+}
+function minutos(s){
+  const m = Math.floor(s / 60), r = s % 60;
+  return `${m} ${m === 1 ? "minuto" : "minutos"}` + (r ? ` y ${r} segundos` : "");
+}
+function status(text, cls = ""){ $("status").textContent = text; $("status").className = cls; }
+
+// ---------- cargar ----------
+async function loadAll(){
+  data = await api().load();
+  const c = data.config;
+  buildNumbers();
+  for (const k of Object.keys(LIMITES)) if (k in c) $(k).value = c[k];
+  $("step1").value = c.difficulty_steps[0]; $("step2").value = c.difficulty_steps[1];
+  $("initial_has_timeout").checked = !!c.initial_has_timeout;
+  $("initial_has_timeout").onchange = changed;
+  $("keypad_after_wrong").checked = !!c.keypad_after_wrong;
+  $("keypad_after_wrong").onchange = changed;
+  $("hoy").textContent = `Hoy lleva ${data.hoy.aciertos} ${data.hoy.aciertos === 1 ? "acierto" : "aciertos"}: está en el nivel ${data.hoy.nivel}. ` +
+    "El contador vuelve a 0 cada día.";
+  buildList();
+  $("autostart").checked = data.inicio_automatico;
+  $("roblox").innerHTML = !data.roblox
+    ? "⚠️ No encontramos Roblox en esta computadora. Instálalo desde <b>roblox.com</b> o desde Microsoft Store."
+    : data.roblox.startsWith("shell:") ? "✅ Roblox de Microsoft Store." : "✅ Roblox instalado desde roblox.com.";
+  changed(); dirty = false; $("save").disabled = true; status("");
+}
+
+// ---------- lista de ejercicios ----------
+function buildList(){
+  const lista = $("lista"); lista.innerHTML = "";
+  const activos = new Set(data.activos), disp = new Set(data.disponibles);
+  const conocidos = MODULOS.filter(m => m.py && disp.has(m.py));
+  const otros = data.disponibles.filter(n => !MODULOS.some(m => m.py === n));
+  const grupos = [
+    ["Para 1.º y 2.º de primaria", conocidos.filter(m => !m.preparado)],
+    ["🧪 Más avanzados (para 3.º de primaria)", conocidos.filter(m => m.preparado)],
+    ["Otros", otros.map(n => ({nombre: n, py: n, niveles: []}))],
+  ];
+  for (const [titulo, mods] of grupos) {
+    if (!mods.length) continue;
+    const h = document.createElement("h3"); h.textContent = titulo; lista.appendChild(h);
+    for (const m of mods) {
+      const row = document.createElement("div");
+      row.className = "mod"; row.dataset.py = m.py;
+      row.innerHTML = `<input type="checkbox"><div><b></b><small></small></div>`;
+      const cb = row.querySelector("input");
+      cb.checked = activos.has(m.py);
+      row.classList.toggle("off", !cb.checked);
+      row.querySelector("b").textContent = m.nombre;
+      row.querySelector("small").textContent = m.niveles.map((d, i) => `Nivel ${i + 1}: ${d}`).join(" · ");
+      cb.onclick = e => { e.stopPropagation(); row.classList.toggle("off", !cb.checked); changed(); countActive(); };
+      row.onclick = () => select(m);
+      lista.appendChild(row);
+    }
+  }
+  countActive();
+  select(conocidos[0]);
+}
+function activeModules(){ return [...document.querySelectorAll(".mod")].filter(r => r.querySelector("input").checked).map(r => r.dataset.py); }
+function countActive(){
+  const n = activeModules().length;
+  document.querySelector('[data-page="ej"]').textContent = `🧮 Ejercicios (${n})`;
+}
+function select(m){
+  if (!m) return;
+  selected = m;
+  document.querySelectorAll(".mod").forEach(r => r.classList.toggle("sel", r.dataset.py === m.py));
+  $("pv-title").textContent = m.nombre;
+  if (!m.fn) { $("pv").removeAttribute("src"); $("pv").srcdoc = "<p style='font:16px Segoe UI;padding:20px'>Este ejercicio no tiene vista previa.</p>"; return; }
+  $("pv").removeAttribute("srcdoc");
+  // Si solo cambia lo que va después de #, la página no se recarga: previsualizar.html escucha «hashchange».
+  $("pv").src = `previsualizar.html?solo#${m.py}-1`;
+}
+
+// ---------- guardar ----------
+$("save").onclick = async () => {
+  const values = {};
+  for (const k of Object.keys(LIMITES)) values[k] = +$(k).value;
+  values.difficulty_steps = [values.step1, values.step2];
+  delete values.step1; delete values.step2;
+  values.initial_has_timeout = $("initial_has_timeout").checked;
+  values.keypad_after_wrong = $("keypad_after_wrong").checked;
+  values.modules = activeModules();
+  const r = await api().save(values);
+  if (r.ok) { dirty = false; $("save").disabled = true; status("✅ Guardado. Se usa desde el próximo bloque de ejercicios.", "ok"); }
+  else status("⚠️ " + r.error, "err");
+};
+
+// ---------- computadora ----------
+$("autostart").onchange = async () => {
+  const r = await api().set_autostart($("autostart").checked);
+  if (!r.ok) { status("⚠️ No se pudo cambiar: " + r.error, "err"); $("autostart").checked = !$("autostart").checked; }
+  else { $("autostart").checked = r.on; status(r.on ? "✅ Se abrirá al encender la computadora." : "Ya no se abrirá al encender la computadora.", "ok"); }
+};
+$("extfolder").onclick = () => api().open_extension_folder();
+
+ready().then(newChallenge);
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+﻿ROBLOX GUARD - Ejercicios de matemáticas antes de jugar Roblox
+===============================================================
+
+Roblox Guard muestra ejercicios de matemáticas de 1.º y 2.º de primaria
+(sumas, restas, contar, medir, figuras...) cuando se abre Roblox, y de vez
+en cuando mientras se juega. Al acertar hay estrellas y confeti; al
+equivocarse no hay castigo: prueba con otro ejercicio parecido.
+
+
+CÓMO INSTALARLO (una sola vez)
+------------------------------
+1. Haz clic derecho sobre el archivo RobloxGuard.zip y elige «Extraer todo».
+   Después toca «Extraer».
+
+2. En la carpeta que se abre, haz doble clic en  INSTALAR.bat
+
+3. Si aparece un aviso azul «Windows protegió su PC»:
+   toca «Más información» y después «Ejecutar de todas formas».
+
+4. Responde las preguntas. Si falta algo (Python o WebView2, que son
+   gratuitos), el instalador te pregunta antes de descargarlo.
+   Necesita internet y tarda unos minutos.
+
+Al terminar, en el escritorio hay dos íconos nuevos:
+  • Roblox Guard ............. abre Roblox con los ejercicios
+  • Configurar Roblox Guard .. para elegir cuántos ejercicios, cada cuánto
+                               y de qué tipo (con vista previa)
+
+Después de instalar, la carpeta descomprimida y el .zip se pueden borrar.
+
+
+PARA ADULTOS: SALIR DE LOS EJERCICIOS
+-------------------------------------
+En la pantalla de ejercicios hay un candado 🔒 pequeño abajo a la derecha.
+Tócalo y responde la multiplicación para omitir los ejercicios o cerrar
+el programa. La configuración también pide una multiplicación para entrar.
+
+
+DESINSTALAR
+-----------
+Menú Inicio > Roblox Guard > Desinstalar Roblox Guard.
+
+
+YOUTUBE (OPCIONAL)
+------------------
+También hay una extensión para Google Chrome que pide ejercicios antes de
+ver videos de YouTube. Las instrucciones están en «Configurar Roblox Guard»,
+en la pestaña «Computadora».
+
+
+SI ALGO FALLA
+-------------
+El instalador guarda lo que hizo en el archivo
+  %TEMP%\RobloxGuard-instalacion.log
+y Roblox Guard guarda sus errores en
+  %LOCALAPPDATA%\RobloxGuard\error.log
+Envía esos archivos a quien te compartió el programa.

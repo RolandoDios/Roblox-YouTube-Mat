@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Guard",
+  "version": "1.5.0",
+  "description": "Antes de ver un video en YouTube hay que resolver unos ejercicios.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["ejercicios.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

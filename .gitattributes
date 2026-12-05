@@ -1,0 +1,4 @@
+# Windows necesita CRLF en los .bat y .ps1
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.ico binary

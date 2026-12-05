@@ -1,0 +1,18 @@
+# Datos de cada computadora
+progreso.json
+error.log
+*.tmp
+
+# Python
+__pycache__/
+.venv/
+
+# Paquetes generados (RobloxGuard.zip se publica en «Releases»)
+*.zip
+
+# Notas locales del proyecto
+CLAUDE.md
+.claude/
+
+# Carpeta creada por error
+{core,modules,ui}/

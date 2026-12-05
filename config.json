@@ -1,0 +1,27 @@
+{
+  "process_names": [
+    "RobloxPlayerBeta.exe"
+  ],
+  "poll_seconds": 1,
+  "initial_exercises": 10,
+  "periodic_exercises": 3,
+  "interval_minutes": 10,
+  "block_timeout_seconds": 120,
+  "initial_has_timeout": false,
+  "extra_after_wrong": 2,
+  "extra_seconds_per_added": 30,
+  "keypad_after_wrong": true,
+  "modules": [
+    "multiplicar_grupos",
+    "medir_regla",
+    "contar_lados",
+    "area_cuadricula",
+    "comparar_numeros",
+    "leer_numero",
+    "incognita_emoji"
+  ],
+  "difficulty_steps": [
+    3,
+    5
+  ]
+}
