@@ -1,6 +1,6 @@
 Este es el primer repositorio que publico, uno de mis primeros proyectos terminados con claude.
 Agradezco todos sus comentarios
-# Roblox Mat 🎮📚
+# Roblox/YouTube Mat 🎮📺📚
 
 <p align="center"><img src="docs/demo.gif" width="800" alt="Animación: un ejercicio de sumas con fresas, al acertar aparecen estrellas y confeti; al equivocarse aparece «¡Probemos otro parecido!» y se responde con un teclado de números"></p>
 
@@ -26,7 +26,7 @@ el rato que igual van a pasar frente a la pantalla también les sirve para pract
 
 > Funciona solo en **computadoras con Windows 10 u 11 (64 bits)**. No funciona en tablets ni celulares.
 
-1. Descarga **[RobloxGuard.zip](https://github.com/RolandoDios/roblox-guard/releases/latest/download/RobloxGuard.zip)**.
+1. Descarga **[RobloxGuard.zip](https://github.com/RolandoDios/Roblox-YouTube-Mat/releases/latest/download/RobloxGuard.zip)**.
 2. Haz clic derecho sobre el archivo, elige **«Extraer todo»** y después **«Extraer»**.
 3. En la carpeta que se abre, haz doble clic en **`INSTALAR.bat`**.
 4. Si aparece el aviso azul «Windows protegió su PC», toca **«Más información»** y después
@@ -34,7 +34,7 @@ el rato que igual van a pasar frente a la pantalla también les sirve para pract
 5. Responde las preguntas. Si falta algo (Python o WebView2, que son gratuitos), el instalador pregunta
    antes de descargarlo de los sitios oficiales. Necesita internet y tarda unos minutos.
 
-Al terminar hay dos íconos en el escritorio: **Roblox Guard** (abre Roblox con los ejercicios) y
+Al terminar hay dos íconos en el escritorio (en la computadora el programa se llama «Roblox Guard»): **Roblox Guard** (abre Roblox con los ejercicios) y
 **Configurar Roblox Guard**. Para desinstalar: menú Inicio › Roblox Guard › Desinstalar Roblox Guard.
 
 ¿No te sientes cómodo con la computadora? Pídele ayuda a ese sobrino o sobrina de confianza que sabe
